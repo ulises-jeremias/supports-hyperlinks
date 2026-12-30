@@ -121,6 +121,12 @@ export function createSupportsHyperlinks(stream) {
 				return true;
 			}
 
+			case 'witty': {
+				// Witty Terminal implements OSC 8 hyperlinks.
+				// https://github.com/witty-terminal/witty
+				return true;
+			}
+
 		// No default
 		}
 	}

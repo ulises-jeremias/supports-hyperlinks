@@ -439,6 +439,25 @@ test('supported CodeBuddy (vscode fork) tty stream', () => {
 	}), true);
 });
 
+test('supported Witty no stream supplied', () => {
+	assert.strictEqual(isSupported({
+		env: {
+			TERM_PROGRAM: 'witty',
+		},
+	}), true);
+});
+
+test('supported Witty tty stream', () => {
+	assert.strictEqual(isSupported({
+		env: {
+			TERM_PROGRAM: 'witty',
+		},
+		stream: {
+			isTTY: true,
+		},
+	}), true);
+});
+
 test('empty env not supported', () => {
 	assert.ok(!isSupported({env: {}}));
 });
