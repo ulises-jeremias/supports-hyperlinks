@@ -340,6 +340,33 @@ test('supported in kitty', () => {
 	}), true);
 });
 
+test('supported in witty (TERM)', () => {
+	assert.strictEqual(isSupported({
+		env: {
+			TERM: 'xterm-witty',
+		},
+	}), true);
+});
+
+test('supported witty no stream supplied', () => {
+	assert.strictEqual(isSupported({
+		env: {
+			TERM_PROGRAM: 'witty',
+		},
+	}), true);
+});
+
+test('supported witty tty stream', () => {
+	assert.strictEqual(isSupported({
+		env: {
+			TERM_PROGRAM: 'witty',
+		},
+		stream: {
+			isTTY: true,
+		},
+	}), true);
+});
+
 test('supported zed no stream supplied', () => {
 	assert.strictEqual(isSupported({
 		env: {

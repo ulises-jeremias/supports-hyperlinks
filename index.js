@@ -121,6 +121,10 @@ export function createSupportsHyperlinks(stream) {
 				return true;
 			}
 
+			case 'witty': {
+				return true;
+			}
+
 		// No default
 		}
 	}
@@ -142,6 +146,10 @@ export function createSupportsHyperlinks(stream) {
 		}
 
 		case 'xterm-kitty': {
+			return true;
+		}
+
+		case 'xterm-witty': {
 			return true;
 		}
 		// No default
